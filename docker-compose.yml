@@ -1,0 +1,29 @@
+# Agriden local stack — Phase 1 foundation
+# farmOS (Drupal) is typically deployed as its own image/stack; add when wiring Core.
+
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    container_name: agriden-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: agriden
+      POSTGRES_PASSWORD: agriden_dev
+      POSTGRES_DB: agriden
+    ports:
+      - "5432:5432"
+    volumes:
+      - agriden_pg:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    container_name: agriden-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - agriden_redis:/data
+
+volumes:
+  agriden_pg:
+  agriden_redis:
